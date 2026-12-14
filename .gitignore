@@ -1,0 +1,42 @@
+# Secrets & environment variables (keep .env.example templates)
+**/.env
+**/.env.local
+**/.env.*.local
+!**/.env.example
+
+# Dependencies & build outputs
+**/node_modules/
+**/dist/
+**/.vite/
+**/*.tsbuildinfo
+
+# Runtime generated data & uploads
+server/data-store.json
+server/public/uploads/*
+!server/public/uploads/.gitkeep
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Unrelated legacy Python/ML workspace files (non-PULZON)
+/.venv/
+/checkpoints/
+/configs/
+/data/
+/datasets/
+/data_acquisition/
+/evaluation/
+/logs/
+/losses/
+/models/
+/results/
+/training/
+/__pycache__/
+/*.py
+/*.tif
+/*.zip
+/ARCHITECTURE.md
+/requirements.txt
