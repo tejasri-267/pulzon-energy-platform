@@ -1,208 +1,235 @@
-# PULZON™ Energy Drinks — E-Commerce & Business Intelligence Platform
-> **FUEL BEYOND LIMITS.**  
-> Premium wellness beverage digital platform featuring separate, interconnected **Customer Storefront** and **Enterprise BI Admin Dashboard**.
+<div align="center">
+  <img src="client/public/pulzon-logo.png" alt="PULZON Logo" width="110" />
+  <h1>PULZON™ Energy Drinks — E-Commerce &amp; Enterprise BI Platform</h1>
+  <p><strong>FUEL BEYOND LIMITS.</strong></p>
+  <p>
+    A full-stack commercial beverage storefront and Business Intelligence operations suite built with a modern light wellness aesthetic, 24-asset studio product photography, Supabase PostgreSQL persistence, and atomic inventory workflows.
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/React-18.3-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 18" />
+    <img src="https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Vite-5.4-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/Express-4.21-000000?style=flat-square&logo=express&logoColor=white" alt="Express" />
+    <img src="https://img.shields.io/badge/Supabase-PostgreSQL_%2B_Auth-3ECF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
+  </p>
+</div>
 
 ---
 
-## ⚡ Architectural Overview
+## Overview
 
-The PULZON platform delivers a commercial-grade, multi-tier digital architecture built for high reliability, real-time inventory synchronisation, and actionable executive business intelligence.
+**PULZON** unites two interconnected applications backed by a single **Supabase PostgreSQL** source of truth:
 
+1. **PULZON Customer Storefront** — A clean, editorial wellness-beverage shopping experience featuring matte-satin aluminium can studio photography, 4-angle product galleries, instant **Buy Now** checkout, **Add to Cart**, order tracking, cancellation requests, customer reviews, and a personal hydration tracker.
+2. **PULZON Enterprise Admin BI Dashboard** — A light-themed operations and analytics suite with 13 sidebar modules covering real-time revenue KPIs, dynamic SKU & 4-image studio suite management, inventory audit logs, order fulfillment & cancellation approvals, distributor hubs, CSV exports, and live cloud health telemetry.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TB
+  subgraph Client["Frontend (React + Vite + TypeScript + Tailwind + Recharts)"]
+    Store["Customer Storefront<br/>Home · Catalogue · PDP · Checkout · Portal"]
+    Admin["Admin BI Dashboard<br/>13 Operations, Analytics & Settings Modules"]
+  end
+
+  subgraph API["Backend API (Node.js + Express + TypeScript)"]
+    Auth["Supabase JWT + RBAC Guard (requireAdmin)"]
+    Media["Multer 4-Slot Studio Image Handler"]
+    Routes["REST Endpoints (/api/products, /orders, /inventory, /analytics, /health)"]
+  end
+
+  subgraph Cloud["Supabase Cloud (Single Source of Truth)"]
+    PG[("PostgreSQL + RLS + RPC<br/>place_order_safely()")]
+    SBAuth["Supabase Auth"]
+    Storage["Supabase Storage (product-images)"]
+    RT["Supabase Realtime"]
+  end
+
+  Store --> Routes
+  Admin --> Routes
+  Routes --> Auth
+  Routes --> Media
+  Auth --> SBAuth
+  Media --> Storage
+  Routes --> PG
+  PG -. Live Sync .-> Client
+  RT -. Events .-> Client
 ```
-┌────────────────────────────────────────────────────────────────────────┐
-│                          PULZON DIGITAL PLATFORM                       │
-└───────────────────────────────────┬────────────────────────────────────┘
-                                    │
-           ┌────────────────────────┴────────────────────────┐
-           ▼                                                 ▼
-┌──────────────────────────────────────┐  ┌──────────────────────────────────────┐
-│       PULZON CUSTOMER STOREFRONT     │  │       PULZON ENTERPRISE BI ADMIN     │
-│   (Modeled after HI°BRID Aesthetic)  │  │   (Light-Themed Enterprise Analytics)│
-│                                      │  │                                      │
-│ • Clean White/Off-White Wellness UI  │  │ • 13 Collapsible Sidebar Modules     │
-│ • Four-Image Gallery Grid            │  │ • Real-Time Financial KPIs & Trends  │
-│ • Working "Add to Cart" & "Buy Now"  │  │ • Product CRUD & Image Management    │
-│ • Instant Pre-Populated Checkout     │  │ • Safe Inventory Deductions & Audits │
-│ • Order Tracking & Hydration Tracker │  │ • Regional Hubs & Distributor Quotas │
-└──────────────────┬───────────────────┘  └──────────────────┬───────────────────┘
-                   │                                         │
-                   └────────────────────┬────────────────────┘
-                                        │
-                                        ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│                        NODE.JS / EXPRESS REST API                      │
-│            (Atomic Transactions, Stock Validation, Health Telemetry)   │
-└───────────────────────────────────────┬────────────────────────────────┘
-                                        │
-                                        ▼
-┌────────────────────────────────────────────────────────────────────────┐
-│                     SUPABASE POSTGRESQL CLOUD DATABASE                 │
-│         (Single Source of Truth, RLS Security, Stored Procedures)      │
-└────────────────────────────────────────────────────────────────────────┘
+
+---
+
+## Flavour Collection & Commercial Studio Suite
+
+Every flavour ships with **4 distinct commercial studio `.jpg` photographs** (`can.jpg`, `lifestyle.jpg`, `fruit.jpg`, `multipack.jpg`) stored in `client/public/images/products/` and mapped in PostgreSQL `product_images`:
+
+| Preview | Flavour | SKU | Gradient Palette | Caffeine | Pack Spec |
+| :---: | :--- | :--- | :--- | :---: | :--- |
+| <img src="client/public/images/products/berry-blast/can.jpg" width="64" alt="Berry Blast" /> | **Berry Blast** | `PLZ-BER-001` | Dusty Purple & Electric Blue | `160mg` | Pack of 12 (330ml) |
+| <img src="client/public/images/products/tropical-thunder/can.jpg" width="64" alt="Tropical Thunder" /> | **Tropical Thunder** | `PLZ-TRP-002` | Butter Yellow & Peach-Orange | `160mg` | Pack of 12 (330ml) |
+| <img src="client/public/images/products/watermelon-rush/can.jpg" width="64" alt="Watermelon Rush" /> | **Watermelon Rush** | `PLZ-WML-003` | Muted Rose-Red & Soft Sage | `160mg` | Pack of 12 (330ml) |
+| <img src="client/public/images/products/guava-storm/can.jpg" width="64" alt="Guava Storm" /> | **Guava Storm** | `PLZ-GVA-004` | Dusty Pink & Forest Green | `140mg` | Pack of 12 (330ml) |
+| <img src="client/public/images/products/citrus-voltage/can.jpg" width="64" alt="Citrus Voltage" /> | **Citrus Voltage** | `PLZ-CTR-005` | Soft Lemon & Pastel Green | `160mg` | Pack of 12 (330ml) |
+| <img src="client/public/images/products/pulzon-original/can.jpg" width="64" alt="PULZON Original" /> | **PULZON Original** | `PLZ-ORG-006` | Matte Black, Silver & Neon Green | `180mg` | Pack of 12 (330ml) |
+
+---
+
+## Key Features
+
+### Customer Storefront
+- **Dynamic Catalogue (`/catalog`):** Live PostgreSQL filtering by category (`Core Performance`, `Botanical Wellness`, `Hydration Recovery`), flavour, keyword search, and sorting.
+- **4-Image Product Detail Gallery (`/product/:slug`):** Interactive switcher & 2×2 grid across **1. Isolated Can**, **2. Studio Setting**, **3. Botanical Fruits**, and **4. 12-Can Multipack**, plus pack size selector, expandable Ingredients/Nutrition/FAQ accordions, ratings, and verified reviews.
+- **Dual Purchase Workflows:**
+  - **Add to Cart:** Updates basket badge and persists in cart state without leaving the product page.
+  - **Buy Now:** Validates live stock and navigates straight to `/checkout` pre-populated with the chosen quantity and subtotal.
+- **Customer Account & Cancellation Workflow (`/portal`, `/order-confirmation/:orderNumber`):** View order spending analytics, flavour breakdown, order tracking, wishlist/reorder cards, hydration intake log, and submit an order **Cancel Request** with a reason for eligible pre-delivery orders.
+
+### Admin Business Intelligence Suite (`/admin`)
+1. **Overview** — Live revenue, order counts, units sold, low-stock alerts, revenue chart, and flavour sales distribution.
+2. **Products** — Unlimited dynamic SKU CRUD with a **4-Illustration Studio Suite Manager** (multi-slot file upload/URL editor + 4-photo inspector modal) and active/inactive status toggle.
+3. **Flavour Management** — Visual 4-photo studio palette grid synced with PostgreSQL inventory counts.
+4. **Inventory** — Current stock levels, safe adjustments, low-stock alerts, and full transaction audit history preventing negative stock.
+5. **Orders** — Fulfillment updates (`pending` → `processing` → `shipped` → `delivered` → `cancelled`), **Cancel Requests** filter, and one-click **Approve & Restock** / **Decline** handling.
+6. **Customers** — Customer segments (`b2b_gym`, `b2b_college`, `b2b_corporate`, `direct_consumer`), order history, and LTV metrics.
+7. **Distributors** — Regional partner directory, targets, YTD performance, and CRUD management.
+8. **Sales Analytics** & **Product Performance** — Date-range filtering, repeat purchase rate, AOV, category & SKU velocity breakdowns.
+9. **Reports** — Authenticated downloadable CSV exports.
+10. **Customer Feedback**, **Cloud/System Health** (real DB ping latency & Node heap metrics), and **Settings** (persisted brand, currency, GST rate, and threshold settings).
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 18, TypeScript, Vite 5, Tailwind CSS, React Router v6, Recharts, Lucide React |
+| **Backend** | Node.js, Express 4, TypeScript (`tsc`), Multer (multipart image uploads), CORS, dotenv |
+| **Database & Cloud** | Supabase PostgreSQL (RLS, stored procedure `place_order_safely`), Supabase Auth, Supabase Storage, Supabase Realtime |
+| **Deployment Ready** | Vercel (`client/vercel.json`) & Render (`server/render.yaml`) |
+
+---
+
+## Database Schema
+
+Migrations live in `supabase/migrations/`:
+- [`01_init.sql`](supabase/migrations/01_init.sql) — Relational schema, constraints, indexes, RLS policies, cancellation request fields, and `place_order_safely()` atomic checkout RPC.
+- [`02_seed.sql`](supabase/migrations/02_seed.sql) — Initial categories, 6 PULZON flagship SKUs, warehouse inventory, regional distributors, and sample institutional/consumer accounts.
+
+Core tables: `profiles`, `product_categories`, `products`, `product_images`, `inventory`, `inventory_transactions`, `customers`, `distributors`, `orders`, `order_items`, `payments`, `product_reviews`, `wishlists`, `audit_logs`, and `platform_settings`.
+
+---
+
+## Project Structure
+
+```text
+pulzon-energy-platform/
+├── client/                         # React + Vite + TypeScript frontend
+│   ├── public/images/products/     # 24 studio .jpg assets (6 flavours × 4 angles)
+│   ├── src/
+│   │   ├── components/             # Navbar, Footer, CartDrawer
+│   │   ├── context/                # AuthContext (Supabase JWT), CartContext
+│   │   ├── pages/admin/            # 13 Admin BI modules
+│   │   ├── pages/customer/         # Storefront, Catalogue, PDP, Checkout, Portal
+│   │   └── services/api.ts         # Typed REST client
+│   ├── .env.example
+│   └── vercel.json
+├── server/                         # Node.js + Express + TypeScript API
+│   ├── src/
+│   │   ├── db.ts                   # Supabase & local fallback data access layer
+│   │   └── index.ts                # Express server, RBAC, Multer upload routes
+│   ├── test-flows.js               # End-to-end API & RBAC test suite
+│   ├── .env.example
+│   └── render.yaml
+├── supabase/migrations/            # PostgreSQL schema & seed migrations
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## 🎨 Visual Design & Brand Identity
+## Local Setup & Execution
 
-1. **Brand Identity**:
-   - Preserves original PULZON lightning symbol and metallic silver/neon green hexagon logo.
-   - Slogan: **FUEL BEYOND LIMITS**.
-   - Aesthetic: Modern wellness beverage styling with clean white surfaces, subtle shadows, and soft pastel accents. Avoids aggressive gaming-style or neon-dominated backgrounds.
+### Prerequisites
+- Node.js **v18+** and `npm`
+- A Supabase project (optional for offline local fallback evaluation; required for live cloud persistence & Supabase Auth)
 
-2. **Customer Storefront (HI°BRID Layout Reference Override)**:
-   - **Large 4-Image Photography Gallery Grid**:
-     1. Main isolated matte-satin aluminium can photograph.
-     2. Studio editorial lifestyle photograph on architectural pedestal.
-     3. Flavour-inspired botanical fruit photograph with fresh natural extracts.
-     4. Premium 12-can multipack packaging box photograph.
-   - **Product Purchase Panel**:
-     - Star ratings and verified customer reviews.
-     - Flavour variant selectors with subtle coloured pastel dots.
-     - Pack size selectors (12-pack, 24-pack bulk savings, single can trial).
-     - **ADD TO CART**: Adds item & quantity to basket, updates counter, keeps customer on page.
-     - **BUY NOW**: Direct instant checkout without cart detour, pre-populated with selected quantity.
-     - Expandable accordions for Ingredients, Verified Nutritional Profile, FAQs, and Shipping.
+### 1. Configure Environment Variables
 
-3. **Admin Business Intelligence Dashboard**:
-   - Light enterprise BI theme with white and light-grey surfaces, pastel KPI cards, and Recharts.
-   - Collapsible sidebar with **all 13 required modules**:
-     1. Overview
-     2. Products (CRUD, add new flavours, image uploads)
-     3. Flavour Management
-     4. Inventory (Transactions audit log, prevent negative stock)
-     5. Orders (Fulfillment status updating)
-     6. Customers (B2B gym chains, colleges, corporate accounts)
-     7. Distributors (45 regional distributors across 5 hubs)
-     8. Sales Analytics (Monthly trend, repeat rate, AOV)
-     9. Product Performance (Flavour velocity matrix)
-     10. Reports (Downloadable CSV reports)
-     11. Customer Feedback (Taste satisfaction ratings)
-     12. Cloud/System Health (Live API ping, latency in ms, memory footprint)
-     13. Settings (Brand identity, GST taxation, reorder thresholds)
+Create `server/.env` from [`server/.env.example`](server/.env.example):
+```env
+PORT=5000
+NODE_ENV=development
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+SUPABASE_ANON_KEY=your-anon-public-key
+```
 
----
+Create `client/.env` from [`client/.env.example`](client/.env.example):
+```env
+VITE_API_URL=http://localhost:5000/api
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-public-key
+```
 
-## 🥫 Initial Flavour Collection & Packaging
+> **Security note:** Never commit `.env` files or expose `SUPABASE_SERVICE_ROLE_KEY` in frontend code.
 
-| Flavour Name | Pastel Colour Gradient | Volume | Caffeine | Key Botanicals |
-|---|---|---|---|---|
-| **Berry Blast** | Dusty purple & electric blue | 330ml | 160mg | Wild blueberries, acai, L-theanine |
-| **Tropical Thunder** | Butter yellow & peach-orange | 330ml | 160mg | Alphonso mango, peach, magnesium |
-| **Watermelon Rush** | Muted rose-red & soft sage green | 330ml | 160mg | Summer watermelon, crushed sage, mint |
-| **Guava Storm** | Dusty pink & forest green | 330ml | 140mg | Pink Allahabad guava, KSM-66 ashwagandha |
-| **Citrus Voltage** | Soft lemon yellow & pastel green | 330ml | 160mg | Meyer lemon, key lime, Italian bergamot |
-| **PULZON Original** | Signature black, silver & neon green | 330ml | 180mg | Velocity matrix: caffeine, taurine, ginseng |
+### 2. Initialize Supabase Database (Cloud Mode)
+Run [`supabase/migrations/01_init.sql`](supabase/migrations/01_init.sql) followed by [`supabase/migrations/02_seed.sql`](supabase/migrations/02_seed.sql) in the Supabase SQL Editor.
 
----
-
-## 🗄️ Database Architecture (Supabase PostgreSQL)
-
-Located in `supabase/migrations/`:
-- `01_init.sql`: Creates schema, relations, constraints, indexes, RLS policies, and stored procedure `place_order_safely()`.
-- `02_seed.sql`: Seeds production catalog matching the ₹2,58,40,000 revenue metrics, 45 distributors, and 170 institutional accounts.
-
-### Relational Tables:
-- `profiles`: User roles (`admin`, `customer`), authentication links.
-- `product_categories`: Core Performance, Botanical Wellness, Hydration Recovery.
-- `products`: Complete SKU details, pricing, discount, stock, nutritional JSONB.
-- `product_images`: 4 gallery photography records per product.
-- `inventory`: Current stock, warehouse locations, low-stock thresholds.
-- `inventory_transactions`: Immutable audit trail for every purchase and restock.
-- `orders`: Order number, shipping details, pricing breakdown, tracking ID.
-- `order_items`: Historical purchase records with snapshot prices.
-- `customers`: B2B categorization and spending history.
-- `distributors`: 45 partners across Mumbai, Delhi, Bengaluru, Kolkata, Hyderabad.
-- `audit_logs`: Administrative actions log.
-
----
-
-## 🚀 Local Installation & Execution
-
-### Prerequisites:
-- Node.js v18+ (tested on Node v26)
-- npm
-
-### 1. Start Backend API Server:
+### 3. Run the Backend API
 ```bash
 cd server
 npm install
 npm run build
 npm run start
-# Server starts on http://localhost:5000
-# Health check available at http://localhost:5000/api/health
+# API available at http://localhost:5000
+# Health check:  http://localhost:5000/api/health
 ```
 
-### 2. Start Frontend Application:
+### 4. Run the Frontend Client
 ```bash
 cd client
 npm install
 npm run dev
-# Frontend runs on http://localhost:5173
+# Storefront:       http://localhost:5173/
+# Admin Dashboard:  http://localhost:5173/admin
 ```
-
-Open `http://localhost:5173` in your browser.
 
 ---
 
-## 🧪 Automated Verification & Testing
+## Testing & Verification
 
-Execute the automated end-to-end test suite:
+With the backend server running on `http://localhost:5000`, run the automated API & RBAC suite:
+
 ```bash
 cd server
 node test-flows.js
 ```
 
-### Verified Test Results:
-```
-====================================================
-   PULZON AUTOMATED VERIFICATION & TEST SUITE       
-====================================================
-
-[PASS] Cloud & Database Health Telemetry Check
-[PASS] Dynamic Catalogue Retrieval
-[PASS] Admin Add New Product (Midnight Surge)
-[PASS] Admin Edit Product (Update Price & Discount)
-[PASS] Buy Now / Order Checkout with Safe Stock Deduction
-[PASS] Prevent Overselling & Negative Stock Validation
-[PASS] Product Deactivation Preserving Historical Orders
-[PASS] Business Intelligence & Analytics Aggregation
-[PASS] Downloadable CSV Business Report Export
-
-====================================================
-TOTAL TESTS: 9 | PASSED: 9 | FAILED: 0
-====================================================
-```
+Covers:
+1. Live Cloud & Database Health Telemetry (`/api/health`)
+2. RBAC Enforcement (`401` unauthenticated, `403` customer writes to admin routes)
+3. Dynamic Catalogue Retrieval (`/api/products?status=active`)
+4. Admin Product Creation (`POST /api/products`)
+5. Admin Product Edit Sync (`PUT /api/products/:id`)
+6. Order Checkout & Safe Stock Deduction (`POST /api/orders`)
+7. Overselling Prevention & Negative Stock Rejection
+8. Product Deactivation Preserving Historical Orders
+9. Live Analytics & Authenticated CSV Report Export
+10. Platform Settings & Product Reviews Persistence
 
 ---
 
-## 🌐 Cloud Deployment Setup
+## Deployment
 
-### 1. Supabase Cloud Database:
-1. Create a project at [supabase.com](https://supabase.com).
-2. Open the SQL Editor and run `supabase/migrations/01_init.sql` followed by `supabase/migrations/02_seed.sql`.
-3. Copy your Project URL and Service Role Key to your backend environment.
-
-### 2. Render Backend Deployment:
-- Repository: This repository
-- Root Directory: `server`
-- Build Command: `npm install && npm run build`
-- Start Command: `npm run start`
-- Environment Variables:
-  - `PORT`: `5000`
-  - `NODE_ENV`: `production`
-  - `SUPABASE_URL`: `https://<your-project>.supabase.co`
-  - `SUPABASE_SERVICE_ROLE_KEY`: `<your-supabase-key>`
-
-### 3. Vercel Frontend Deployment:
-- Root Directory: `client`
-- Framework Preset: `Vite`
-- Build Command: `npm run build`
-- Output Directory: `dist`
-- Environment Variables:
-  - `VITE_API_URL`: `https://your-backend.onrender.com/api`
+- **Backend (Render):** Use [`server/render.yaml`](server/render.yaml) (`Root Directory: server`, `Build Command: npm install && npm run build`, `Start Command: npm run start`, health check `/api/health`) and set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `ALLOWED_ORIGINS`.
+- **Frontend (Vercel):** Use [`client/vercel.json`](client/vercel.json) (`Root Directory: client`, Framework `Vite`, `Build Command: npm run build`, `Output Directory: dist`) and set `VITE_API_URL`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_ANON_KEY`.
 
 ---
 
-## 🛡️ License & Academic Disclosure
-Developed as a commercial-grade university business & engineering showcase for **PULZON Beverage Co.** All branding, packaging visuals, and database transactions adhere to beverage industry wellness guidelines.
+<div align="center">
+  <sub>Built as a commercial-grade university business &amp; full-stack engineering showcase for <strong>PULZON™ Energy Drinks</strong>.</sub>
+</div>
